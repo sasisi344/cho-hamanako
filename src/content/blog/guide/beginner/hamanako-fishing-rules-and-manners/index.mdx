@@ -16,11 +16,25 @@ category: "guide"
 cover: "./cover.jpg"
 wpSlug: "https://cho-hamanako.info/2025/10/%e3%80%90%e5%88%9d%e5%bf%83%e8%80%85%e5%bf%85%e8%a6%8b%e3%80%91%e6%b5%9c%e5%90%8d%e6%b9%96%e9%87%a3%e3%82%8a%e3%81%ae%e3%83%ab%e3%83%bc%e3%83%ab%e3%81%a8%e3%83%9e%e3%83%8a%e3%83%bc%e5%ae%8c%e5%85%a8/"
 slug: "guide/beginner/hamanako-fishing-rules-and-manners"
+beginner:
+  audience: [first-fishing, first-hamanako]
+  step: safety
+  order: 1
+faq:
+  - q: 浜名湖で入ってはいけない釣り場はどこですか？
+    a: 今切口の導流堤は立入禁止で、今切大橋より南の突堤も進入禁止です。舞阪港内にも釣り禁止の場所があるので、現地の看板に従います。
+  - q: 浜名湖でタコを釣って持ち帰れるのはいつですか？
+    a: 湖内のマダコは5月〜9月だけで、10月〜翌4月は禁漁です。漁期内でも頭部5cm以下の小さなタコは逃がすことをすすめます。
+  - q: 潮干狩りのついでにアサリを採ってもいいですか？
+    a: 湖内ではアサリ・ハマグリ・ナマコの採捕が禁止で、2026年は潮干狩りも全面禁止です。
+  - q: 岸からの釣りでもライフジャケットは要りますか？
+    a: 要ります。岸や堤防からの釣りでも、子どもも大人も全員が着ます。
 ---
 
 import BlogCard from "@components/BlogCard.astro";
 import Callout from "@components/Callout.astro";
 import TackleCard from "@components/TackleCard.astro";
+import Faq from "@components/Faq.astro";
 
 浜名湖で釣りをする前に知っておくのは、入ってはいけない場所、持ち帰れない魚介と漁期、身を守る準備の3つです。
 
@@ -470,6 +484,8 @@ import TackleCard from "@components/TackleCard.astro";
 <BlogCard slug="hamanako-complete-tackle-guide" />
 
 支度を整えたら、出発前の最終確認です。
+
+<Faq items={frontmatter.faq} />
 
 ## まとめ｜出かける前に確かめるのは、公式の情報と現地の看板
 

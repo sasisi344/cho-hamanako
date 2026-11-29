@@ -14,7 +14,7 @@ const areas = ["表浜名湖", "中浜名湖", "奥浜名湖"]
 const journal = [
   { category: "釣り場", title: "釣り場の選び方", href: "/map/", image: spotsImage, alt: "夕日に照らされた湖畔で釣りをする人のイメージ" },
   { category: "魚と釣り方", title: "魚から釣り方を探す", href: "/blog/target/", image: fishImage, alt: "青緑の水中を泳ぐシーバスのイメージ" },
-  { category: "入門ガイド", title: "入門記事を探す", href: "/blog/guide/", image: beginnerImage, alt: "水辺に並べた釣り竿とリール、ルアーのイメージ" },
+  { category: "入門ガイド", title: "はじめての浜名湖釣りガイド", href: "/blog/guide/", image: beginnerImage, alt: "水辺に並べた釣り竿とリール、ルアーのイメージ" },
 ]
 
 // 季節別の釣行案内（材料: .workspace/.task/ch-kw-02-comparison-materials.md §6-1・§6-6-1、2026-11-24・26 照合）
@@ -252,8 +252,11 @@ const mobileSrcset = mobileSources.map((image, i) => `${image.src} ${mobileWidth
     <section class="beginner landing-shell" aria-labelledby="beginner-title">
       <div class="beginner-panel">
         <img src={heroSources[1].src} class="beginner-scene" alt="" width={1100} height={Math.round(heroImage.height * 1100 / heroImage.width)} loading="lazy" decoding="async" />
-        <div class="beginner-copy"><h2 id="beginner-title">最初の一投を、浜名湖で。</h2><p>道具選びから釣り場のマナーまで。</p></div>
-        <a href="/blog/guide/" class="coral-button">入門記事を探す<span aria-hidden="true">→</span></a>
+        <div class="beginner-copy"><h2 id="beginner-title">最初の一投を、浜名湖で。</h2><p>初めての釣りも、初めての浜名湖も。読む順に並べた入門ガイドから。</p></div>
+        <div class="beginner-actions">
+          <a href="/blog/guide/#first-fishing" class="coral-button">初めて釣りをする<span aria-hidden="true">→</span></a>
+          <a href="/blog/guide/#first-hamanako" class="coral-button">浜名湖は初めて<span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
   </div>

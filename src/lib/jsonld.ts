@@ -230,3 +230,28 @@ export function buildPointArticleAndBreadcrumbJsonLd(opts: {
 export function serializeJsonLd(data: JsonLdGraphRoot): string {
   return JSON.stringify(data).replace(/</g, "\\u003c")
 }
+
+/** 記事 frontmatter の faq から FAQPage を作る（faq がなければ空配列）。表示は <Faq>（src/components/Faq.astro） */
+export function buildFaqPageJsonLd(opts: {
+  siteUrl: string
+  canonicalUrl: string
+  faq?: { q: string; a: string; link?: { text: string; href: string } }[]
+}): Record<string, unknown>[] {
+  if (!opts.faq || opts.faq.length === 0) return []
+  return [
+    {
+      "@type": "FAQPage",
+      "@id": `${opts.canonicalUrl}#faq`,
+      mainEntity: opts.faq.map(item => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.link
+            ? `${item.a} <a href="${absoluteUrl(opts.siteUrl, item.link.href)}">${item.link.text}</a>`
+            : item.a,
+        },
+      })),
+    },
+  ]
+}

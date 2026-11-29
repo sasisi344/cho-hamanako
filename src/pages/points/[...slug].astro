@@ -1,7 +1,7 @@
 ---
 import { getImage } from "astro:assets"
 import { type CollectionEntry, getCollection } from "astro:content"
-import { buildPointArticleAndBreadcrumbJsonLd } from "@lib/jsonld"
+import { buildPointArticleAndBreadcrumbJsonLd, buildFaqPageJsonLd } from "@lib/jsonld"
 import { withTrailingSlash } from "@lib/paths"
 import PageLayout from "@layouts/PageLayout.astro"
 import TopLayout from "@layouts/TopLayout.astro"
@@ -41,12 +41,15 @@ const siteUrl =
 
 const canonicalUrl = new URL(withTrailingSlash(Astro.url.pathname), Astro.site).href
 
-const jsonLdExtra = buildPointArticleAndBreadcrumbJsonLd({
-  siteUrl,
-  canonicalUrl,
-  post: point,
-  ogImageSrc: ogImage,
-})
+const jsonLdExtra = [
+  ...buildPointArticleAndBreadcrumbJsonLd({
+    siteUrl,
+    canonicalUrl,
+    post: point,
+    ogImageSrc: ogImage,
+  }),
+  ...buildFaqPageJsonLd({ siteUrl, canonicalUrl, faq: point.data.faq }),
+]
 ---
 
 <PageLayout

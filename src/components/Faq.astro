@@ -1,0 +1,74 @@
+---
+// 記事のよくある質問。中身は frontmatter の faq に書き、MDX から <Faq items={frontmatter.faq} /> で呼ぶ。
+// group を付けた質問は本文の途中に <Faq items={frontmatter.faq} group="名前" level={3} /> で置き、
+// group なしの質問は記事の末尾にまとめる。構造化データ（FAQPage）は記事ページが faq 全体から作る。
+// 正本: .agents/beginner-and-faq-rules.md
+interface FaqItem {
+  q: string
+  a: string
+  group?: string
+  link?: { text: string; href: string }
+}
+
+interface Props {
+  items?: FaqItem[]
+  group?: string
+  title?: string
+  level?: 2 | 3
+}
+
+const { items = [], group, title = "よくある質問", level = 2 } = Astro.props
+const shown = items.filter(item => (group ? item.group === group : !item.group))
+const TitleTag = level === 2 ? "h2" : "h3"
+const QuestionTag = level === 2 ? "h3" : "h4"
+---
+
+{shown.length > 0 && (
+  <section class="faq-block" data-faq-group={group ?? "end"}>
+    <TitleTag>{title}</TitleTag>
+    <div class="faq-list">
+      {shown.map(item => (
+        <div class="faq-item">
+          <QuestionTag class="faq-q"><span class="faq-mark" aria-hidden="true">Q</span>{item.q}</QuestionTag>
+          <p class="faq-a">
+            {item.a}
+            {item.link && <> <a href={item.link.href}>{item.link.text}</a></>}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .faq-block {
+    margin: 2.5rem 0;
+  }
+  .faq-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .faq-item {
+    border: 1px solid rgb(0 0 0 / 0.12);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+  }
+  :global(.dark) .faq-item {
+    border-color: rgb(255 255 255 / 0.2);
+  }
+  .faq-q {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    margin: 0 0 0.5rem !important;
+    font-size: 1rem !important;
+  }
+  .faq-mark {
+    flex: none;
+    font-weight: 700;
+    color: #0e7490;
+  }
+  .faq-a {
+    margin: 0 !important;
+  }
+</style>

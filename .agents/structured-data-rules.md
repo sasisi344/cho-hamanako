@@ -103,3 +103,9 @@ SEOのベストプラクティス（トピッククラスター強化）に従�
 ---
 最終更新：2026-02-08
 管理：プロジェクトリード（`CLAUDE.md`）
+
+---
+
+## 初心者向けの分類（beginner）と FAQ（faq）
+
+`beginner`（入口ページ `/blog/guide/` に載せる記事の分類）と `faq`（記事のよくある質問。FAQPage の構造化データになる）の書き方は [beginner-and-faq-rules.md](beginner-and-faq-rules.md) を正とする。

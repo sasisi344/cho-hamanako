@@ -1,69 +1,107 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import TopLayout from "@layouts/TopLayout.astro";
 import BottomLayout from "@layouts/BottomLayout.astro";
 import SearchCollection from "@components/SearchCollection";
+import { blogPostHref } from "@lib/paths";
 
-const guidePosts = (await getCollection("blog"))
-  .filter((post) => !post.data.draft && post.data.category === "guide")
-  .sort((a, b) => (b.data.pubDate || b.data.pubDate).getTime() - (a.data.pubDate || a.data.pubDate).getTime());
+// 初心者向けの入口ページ。frontmatter の beginner（audience・step・order）で記事を並べる。
+// 分類の付け方の正本: .agents/beginner-and-faq-rules.md
+const allPosts = (await getCollection("blog")).filter((post) => !post.data.draft);
 
-const title = "初心者向け解説ガイド";
-const description = "浜名湖での釣りを始める方に向けた、基礎知識や入門ガイドをまとめています。";
+const title = "はじめての浜名湖釣りガイド｜初心者向けの入門記事";
+const description = "初めて釣りをする人と、釣りはするけれど浜名湖は初めての人に向けて、釣り方・道具・ルール・釣れたあとを読む順にまとめた入門ガイドです。";
 
-// Extract all unique tags used in guide posts
-const activeGuideTags = [...new Set(guidePosts.flatMap((post) => post.data.tags))];
+type Audience = "first-fishing" | "first-hamanako";
+type Step = "choose" | "prepare" | "safety" | "after";
 
-// 最初に読む入口（CH-KW-05）。一覧の前に、初めての人が検索語やタグを選ばずに1本目へ進めるようにする
-const startLinks = [
-  { label: "最初の釣行を決める", text: "季節に合う魚と場所、子ども連れで行きやすい釣り場を選ぶ", links: [{ text: "浜名湖の魚釣りガイド", href: "/#start" }] },
-  { label: "釣り方を学ぶ", text: "初めてならサビキか、ちょい投げから", links: [{ text: "サビキ釣り", href: "/blog/sabiki-guide/" }, { text: "ちょい投げ", href: "/blog/guide/method/cho-nage-fishing/" }] },
-  { label: "道具を借りる・そろえる", text: "現地や宅配で借りる方法と、買うときの選び方", links: [{ text: "釣り具のレンタル", href: "/blog/guide/beginner/hamanako-tackle-rental-delivery-guide/" }, { text: "タックルの選び方", href: "/blog/hamanako-complete-tackle-guide/" }] },
-  { label: "出発前に確認する", text: "入ってはいけない場所、持ち帰れない魚介、ライフジャケット", links: [{ text: "浜名湖の釣りのルール", href: "/blog/guide/beginner/hamanako-fishing-rules-and-manners/" }] },
+const audiences: { key: Audience; label: string; lead: string; steps: Record<Step, string> }[] = [
+  {
+    key: "first-fishing",
+    label: "初めて釣りをする人",
+    lead: "竿を持ったことがなくても大丈夫です。釣り方を1つ決め、道具を借りるか買うかを決めれば、最初の1回は出かけられます。",
+    steps: { choose: "釣り方と魚を選ぶ", prepare: "道具を借りる・そろえる", safety: "身を守る準備とルール", after: "釣れたあと" },
+  },
+  {
+    key: "first-hamanako",
+    label: "浜名湖で釣りをするのは初めての人",
+    lead: "浜名湖は外海とつながる汽水湖で、場所と季節で釣れる魚が大きく変わります。釣り場と季節、行き方と設備、浜名湖ならではのルールを先に押さえます。",
+    steps: { choose: "釣り場と季節を選ぶ", prepare: "行き方・駐車場・エサの買い方", safety: "浜名湖のルールと危険", after: "釣りの前後の過ごし方" },
+  },
 ];
+const stepOrder: Step[] = ["choose", "prepare", "safety", "after"];
 
-const estimated_initial_size = 28 + guidePosts.length * 158 + (guidePosts.length - 1) * 12;
+const byAudience = (key: Audience, step: Step) =>
+  allPosts
+    .filter((p) => p.data.beginner?.audience.includes(key) && p.data.beginner.step === step)
+    .sort((a, b) => (a.data.beginner?.order ?? 99) - (b.data.beginner?.order ?? 99) || b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const href = (p: CollectionEntry<"blog">) => blogPostHref(p.slug, p.data.category);
+
+// 慣れてきた人向け：初心者の分類が付いていない guide の記事（攻略・理論・釣法）
+const otherGuides = allPosts
+  .filter((post) => post.data.category === "guide" && !post.data.beginner)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const activeGuideTags = [...new Set(otherGuides.flatMap((post) => post.data.tags))];
+const estimated_initial_size = 28 + otherGuides.length * 158 + (otherGuides.length - 1) * 12;
 ---
 
 <PageLayout title={title} description={description}>
   <TopLayout>
     <div class="animate">
-      <h1 class="text-3xl font-semibold text-black dark:text-white mt-2">
-        {title}
-      </h1>
-      <div class="mt-1">
-        {description}
-      </div>
+      <h1 class="text-3xl font-semibold text-black dark:text-white mt-2">はじめての浜名湖釣りガイド</h1>
+      <div class="mt-1">{description}</div>
     </div>
   </TopLayout>
   <BottomLayout>
-    <section class="animate mb-10" aria-labelledby="guide-start-title">
-      <h2 id="guide-start-title" class="text-xl font-semibold text-black dark:text-white">初めての人が最初に読む4つ</h2>
-      <ol class="mt-4 grid gap-3 sm:grid-cols-2">
-        {startLinks.map((item, i) => (
-          <li class="rounded-lg border border-black/15 dark:border-white/20 p-4">
-            <p class="font-semibold text-black dark:text-white"><span class="mr-2 text-sm opacity-60">{i + 1}</span>{item.label}</p>
-            <p class="mt-1 text-sm">{item.text}</p>
-            <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              {item.links.map(l => <a href={l.href} class="underline underline-offset-4">{l.text} →</a>)}
-            </p>
+    <nav class="animate mb-10" aria-label="あなたに合う入口">
+      <p class="text-sm opacity-80">どちらに近いかを選んでください。</p>
+      <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+        {audiences.map((a) => (
+          <li>
+            <a href={`#${a.key}`} class="block rounded-lg border border-black/15 dark:border-white/20 p-4 hover:bg-black/5 dark:hover:bg-white/5">
+              <span class="font-semibold text-black dark:text-white">{a.label}</span>
+              <span class="ml-2" aria-hidden="true">↓</span>
+            </a>
           </li>
         ))}
-      </ol>
-      <p class="mt-6 text-sm">下の一覧は、入門・道具・天気などの記事を、言葉やタグで探すためのものです。</p>
+      </ul>
+      <p class="mt-4 text-sm">季節から行き先を決めたいときは、<a href="/#start" class="underline underline-offset-4">浜名湖の魚釣りガイド（季節ごとの初めての釣り）</a>へ。</p>
+    </nav>
+
+    {audiences.map((a) => (
+      <section id={a.key} class="animate mb-12 scroll-mt-24" aria-labelledby={`${a.key}-title`}>
+        <h2 id={`${a.key}-title`} class="text-2xl font-semibold text-black dark:text-white">{a.label}</h2>
+        <p class="mt-2">{a.lead}</p>
+        <ol class="mt-6 space-y-6">
+          {stepOrder.map((step, i) => {
+            const posts = byAudience(a.key, step);
+            return posts.length > 0 && (
+              <li>
+                <h3 class="font-semibold text-black dark:text-white"><span class="mr-2 text-sm opacity-60">{i + 1}</span>{a.steps[step]}</h3>
+                <ul class="mt-2 grid gap-2 sm:grid-cols-2">
+                  {posts.map((p) => (
+                    <li>
+                      <a href={href(p)} class="block h-full rounded-lg border border-black/15 dark:border-white/20 p-3 text-sm hover:bg-black/5 dark:hover:bg-white/5">
+                        <span class="font-semibold text-black dark:text-white">{p.data.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+
+    <section class="animate" aria-labelledby="more-guides-title">
+      <h2 id="more-guides-title" class="text-2xl font-semibold text-black dark:text-white">慣れてきたら：釣法・攻略・理論</h2>
+      <p class="mt-2 mb-6 text-sm">潮・天気・釣法など、釣果を伸ばすための記事です。言葉やタグで探せます。</p>
+      <div id="search-collection-wrapper" style={{ minHeight: `${estimated_initial_size}px` }}>
+        <SearchCollection client:load entry_name={"guides"} tags={activeGuideTags} data={otherGuides} />
+      </div>
     </section>
-    <div
-      id="search-collection-wrapper"
-      class="animate"
-      style={{ minHeight: `${estimated_initial_size}px` }}
-    >
-      <SearchCollection
-        client:load
-        entry_name={"guides"}
-        tags={activeGuideTags}
-        data={guidePosts}
-      />
-    </div>
   </BottomLayout>
 </PageLayout>

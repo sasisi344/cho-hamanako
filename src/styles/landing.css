@@ -134,6 +134,7 @@ html.landing-page .landing-body main { display: block; flex: 1; min-width: 0; ba
 .landing-body .beginner h2 { font-size: clamp(24px, 2.4vw, 34px); letter-spacing: .04em; }
 .beginner p { margin: 6px 0 0; font-family: var(--landing-serif); font-size: 15px; letter-spacing: .08em; }
 .beginner .coral-button { flex-shrink: 0; }
+.beginner-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-left: auto; }
 
 .landing-footer { padding-block: 62px 32px; }
 .footer-identity { display: flex; position: relative; align-items: center; gap: 30px; padding-bottom: 25px; }
@@ -246,7 +247,8 @@ html.landing-page .landing-body main { display: block; flex: 1; min-width: 0; ba
   .beginner-copy { padding-left: 15px; }
   .landing-body .beginner h2 { font-size: clamp(20px, 5.55vw, 29px); letter-spacing: .02em; }
   .beginner p { margin-top: 8px; font-size: 11px; letter-spacing: .04em; }
-  .beginner .coral-button { margin-left: 16px; padding-inline: 20px; }
+  .beginner .coral-button { padding-inline: 20px; }
+  .beginner-actions { flex-direction: column; align-items: stretch; align-self: stretch; margin-left: 16px; }
   .landing-footer { padding-block: 44px 22px; }
   .footer-identity { align-items: flex-start; flex-direction: column; gap: 12px; padding-bottom: 25px; }
   .footer-identity p { margin: 0; padding: 0; border: 0; font-size: 9px; letter-spacing: .24em; }

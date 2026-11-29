@@ -39,6 +39,23 @@ const locationSchema = z.object({
   googleMapUrl: z.string().url().optional(),
 }).optional();
 
+// 初心者向けの分類（/blog/guide/ の入口ページが読む）。正本: .agents/beginner-and-faq-rules.md
+const beginnerSchema = z.object({
+  // first-fishing: 初めて釣りをする人 / first-hamanako: 釣りはするが浜名湖は初めての人
+  audience: z.array(z.enum(['first-fishing', 'first-hamanako'])).min(1),
+  // 読む順の段階: choose 選ぶ → prepare 準備 → safety 安全とルール → after 釣れたあと・前後
+  step: z.enum(['choose', 'prepare', 'safety', 'after']),
+  order: z.number().optional(), // 同じ段階の中の並び（小さいほど先）
+}).optional();
+
+// 記事のよくある質問。本文の <Faq> が表示し、記事ページが FAQPage の構造化データにする
+const faqSchema = z.array(z.object({
+  q: z.string(),
+  a: z.string(),
+  group: z.string().optional(), // 本文の途中に分けて置くときの名前（<Faq group="...">）
+  link: z.object({ text: z.string(), href: z.string() }).optional(), // 詳しく書いた記事
+})).optional();
+
 const blog = defineCollection({
   type: "content",
   schema: ({ image }) => z.object({
@@ -55,6 +72,8 @@ const blog = defineCollection({
     fishinginfo: fishinginfoSchema,
     facilities: facilitiesSchema,
     wpSlug: z.string().optional(),
+    beginner: beginnerSchema,
+    faq: faqSchema,
   }),
 })
 
