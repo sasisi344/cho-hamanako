@@ -1,0 +1,21 @@
+{
+  "fetchedAt": "2026-11-30T07:24:37.329Z",
+  "site": "CH",
+  "command": "compare",
+  "args": {
+    "site": "CH",
+    "page": "/blog/kibire-cooking/",
+    "change": "2026-11-10",
+    "days": "19",
+    "slug": "w48-cmp-kibire"
+  },
+  "change": "2026-11-10",
+  "before": {
+    "start": "2026-10-24",
+    "end": "2026-11-09"
+  },
+  "after": {
+    "start": "2026-11-11",
+    "end": "2026-11-27"
+  }
+}
